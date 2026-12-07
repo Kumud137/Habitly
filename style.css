@@ -1,0 +1,279 @@
+/* ===== CSS Variables ===== */
+:root {
+  /* Colors */
+  --navy: #0B1F3A;
+  --navy-light: #16335c;
+  --teal: #14B8A6;
+  --teal-dark: #0f766e;
+  --teal-soft: rgba(20, 184, 166, 0.12);
+  --background: #F8FAFC;
+  --white: #ffffff;
+  --text: #64748b;
+
+  /* Spacing (multiples of 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Other */
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(11, 31, 58, 0.06);
+  --shadow-hover: 0 16px 32px rgba(11, 31, 58, 0.14);
+  --max-width: 1120px;
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  background-image: radial-gradient(circle at top right, var(--teal-soft), transparent 40%);
+  background-repeat: no-repeat;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+/* ===== Header ===== */
+header {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: var(--white);
+  padding: var(--space-3) max(var(--space-3), calc((100% - var(--max-width)) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 4px solid var(--teal);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.2);
+}
+
+/* Logo + naam + tagline */
+.logo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: center;
+}
+
+.logo img {
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.logo h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.logo p {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+/* Date pill */
+.date p {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ===== Main ===== */
+main {
+  flex: 1;
+  width: calc(100% - 48px);
+  max-width: var(--max-width);
+  margin: var(--space-5) auto;
+}
+
+/* ===== Stat Cards ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.stat-card {
+  background-color: var(--white);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--teal);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-1);
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ===== Habit Cards Grid ===== */
+.habits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.habit-card {
+  background-color: var(--white);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: fadeUp 0.6s ease both;
+}
+
+.habit-card:nth-child(1) { animation-delay: 0.05s; }
+.habit-card:nth-child(2) { animation-delay: 0.15s; }
+.habit-card:nth-child(3) { animation-delay: 0.25s; }
+.habit-card:nth-child(4) { animation-delay: 0.35s; }
+.habit-card:nth-child(5) { animation-delay: 0.45s; }
+
+.habit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--teal);
+}
+
+/* Emoji circle badge (card ka <p>) */
+.habit-card p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+  background-color: var(--teal-soft);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.habit-card:hover p {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+/* Habit ka naam */
+.habit-card h2 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Streak pill */
+.habit-card h3 {
+  display: inline-block;
+  background-color: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px var(--space-2);
+  border-radius: 999px;
+  margin-bottom: var(--space-3);
+}
+
+/* ===== Button ===== */
+button {
+  display: block;
+  width: 100%;
+  background-color: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 12px var(--space-3);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(11, 31, 58, 0.25);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: var(--white);
+  text-align: center;
+  padding: var(--space-3);
+  font-size: 14px;
+  border-top: 4px solid var(--teal);
+}
+
+/* ===== Animation ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Mobile (480px) ===== */
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    margin: var(--space-3) auto;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}
