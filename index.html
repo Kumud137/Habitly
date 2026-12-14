@@ -21,16 +21,23 @@
       </div>
 
       <div class="date">
-        <p>Monday, 7 December</p>
+        <p id="currentDate"></p>
       </div>
     </header>
 
     <main>
+      <!-- Daily Quote -->
+      <section class="quote-card">
+        <h2>Daily Motivation ✨</h2>
+        <p id="quoteText">Loading...</p>
+        <p id="quoteAuthor"></p>
+      </section>
+
       <!-- Summary Stats -->
       <section class="stats">
         <div class="stat-card">
           <h3>Done Today</h3>
-          <h2>3/5</h2>
+          <h2 id="doneToday">0/0</h2>
         </div>
 
         <div class="stat-card">
@@ -44,48 +51,47 @@
         </div>
       </section>
 
-      <!-- Habit Cards -->
-      <section class="habits">
-        <div class="habit-card">
-          <p>📚</p>
-          <h2>Reading</h2>
-          <h3>2 Days 🔥</h3>
-          <button>Complete</button>
+      <!-- Add Habit -->
+      <section class="add-habit">
+        <h2>Add a New Habit</h2>
+
+        <input
+          type="text"
+          id="habitInput"
+          placeholder="Enter habit name..."
+          aria-label="Habit name"
+          maxlength="30"
+        />
+
+        <div class="emoji-picker" role="group" aria-label="Choose an emoji">
+          <button type="button" class="emoji-btn selected">📖</button>
+          <button type="button" class="emoji-btn">🏋️</button>
+          <button type="button" class="emoji-btn">🧘</button>
+          <button type="button" class="emoji-btn">💻</button>
+          <button type="button" class="emoji-btn">💧</button>
+          <button type="button" class="emoji-btn">🎨</button>
+          <button type="button" class="emoji-btn">🥗</button>
+          <button type="button" class="emoji-btn">🚶</button>
+          <button type="button" class="emoji-btn">✍️</button>
+          <button type="button" class="emoji-btn">😴</button>
+          <button type="button" class="emoji-btn">🎯</button>
+          <button type="button" class="emoji-btn">🧹</button>
         </div>
 
-        <div class="habit-card">
-          <p>🏃</p>
-          <h2>Exercise</h2>
-          <h3>5 Days 🔥</h3>
-          <button>Complete</button>
-        </div>
+        <button type="button" id="addHabitBtn">Add Habit</button>
 
-        <div class="habit-card">
-          <p>🧘</p>
-          <h2>Meditation</h2>
-          <h3>3 Days 🔥</h3>
-          <button>Complete</button>
-        </div>
-
-        <div class="habit-card">
-          <p>💻</p>
-          <h2>Coding</h2>
-          <h3>8 Days 🔥</h3>
-          <button>Complete</button>
-        </div>
-
-        <div class="habit-card">
-          <p>💧</p>
-          <h2>Drink Water</h2>
-          <h3>6 Days 🔥</h3>
-          <button>Complete</button>
-        </div>
+        <p id="message"></p>
       </section>
+
+      <!-- Habit Cards (JavaScript yahan cards banata hai) -->
+      <section class="habits" id="habitsContainer"></section>
     </main>
 
     <!-- Footer -->
     <footer>
       <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>

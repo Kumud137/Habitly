@@ -1,6 +1,6 @@
 /* ===== CSS Variables ===== */
 :root {
-  /* Colors */
+  /* Brand colors */
   --navy: #0B1F3A;
   --navy-light: #16335c;
   --teal: #14B8A6;
@@ -9,6 +9,7 @@
   --background: #F8FAFC;
   --white: #ffffff;
   --text: #64748b;
+  --border: #e2e8f0;
 
   /* Spacing (multiples of 8px) */
   --space-1: 8px;
@@ -60,7 +61,6 @@ header {
   box-shadow: 0 4px 16px rgba(11, 31, 58, 0.2);
 }
 
-/* Logo + naam + tagline */
 .logo {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -88,7 +88,6 @@ header {
   color: #cbd5e1;
 }
 
-/* Date pill */
 .date p {
   color: #cbd5e1;
   font-size: 14px;
@@ -107,22 +106,77 @@ main {
   margin: var(--space-5) auto;
 }
 
+/* ===== Daily Quote Card ===== */
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: var(--white);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-4);
+}
+
+/* Big decorative quote mark */
+.quote-card::before {
+  content: "\201C";
+  position: absolute;
+  top: -8px;
+  right: var(--space-3);
+  font-family: Georgia, serif;
+  font-size: 160px;
+  line-height: 1;
+  color: var(--teal);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.quote-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--teal);
+  margin-bottom: var(--space-2);
+}
+
+#quoteText {
+  position: relative;
+  max-width: 720px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: var(--space-1);
+}
+
+#quoteAuthor {
+  position: relative;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
 /* ===== Stat Cards ===== */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-2);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .stat-card {
+  --accent: var(--teal);
   background-color: var(--white);
   padding: var(--space-3);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  border-top: 4px solid var(--teal);
+  border-top: 4px solid var(--accent);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.stat-card:nth-child(1) { --accent: #14B8A6; }
+.stat-card:nth-child(2) { --accent: #F59E0B; }
+.stat-card:nth-child(3) { --accent: #3B82F6; }
 
 .stat-card:hover {
   transform: translateY(-4px);
@@ -144,6 +198,97 @@ main {
   color: var(--navy);
 }
 
+/* ===== Add Habit Section ===== */
+.add-habit {
+  background: var(--white);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-5);
+}
+
+.add-habit h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+#habitInput {
+  width: 100%;
+  padding: var(--space-2);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--navy);
+  background: var(--background);
+  margin-bottom: var(--space-2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#habitInput::placeholder {
+  color: #94a3b8;
+}
+
+#habitInput:focus {
+  outline: none;
+  background: var(--white);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px var(--teal-soft);
+}
+
+/* Emoji picker */
+.emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--background);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-3);
+}
+
+.emoji-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--border);
+  box-shadow: none;
+}
+
+.emoji-btn:hover {
+  background: var(--teal-soft);
+  color: var(--navy);
+  border-color: var(--teal);
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: none;
+}
+
+.emoji-btn.selected,
+.emoji-btn.selected:hover {
+  background: var(--teal);
+  border-color: var(--white);
+  box-shadow: 0 0 0 3px var(--teal);
+  transform: scale(1.08);
+}
+
+/* Error / info message */
+#message {
+  min-height: var(--space-3);
+  margin-top: var(--space-1);
+  font-size: 14px;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
 /* ===== Habit Cards Grid ===== */
 .habits {
   display: grid;
@@ -152,77 +297,88 @@ main {
 }
 
 .habit-card {
+  /* Default accent (teal); cycles below */
+  --accent: #14B8A6;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 248px;
+  padding: var(--space-4) var(--space-3) var(--space-3);
   background-color: var(--white);
-  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  border: 1px solid transparent;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  animation: fadeUp 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
-.habit-card:nth-child(1) { animation-delay: 0.05s; }
-.habit-card:nth-child(2) { animation-delay: 0.15s; }
-.habit-card:nth-child(3) { animation-delay: 0.25s; }
-.habit-card:nth-child(4) { animation-delay: 0.35s; }
-.habit-card:nth-child(5) { animation-delay: 0.45s; }
+/* Colour cycle: har card ka apna rang */
+.habit-card:nth-child(5n + 1) { --accent: #14B8A6; --accent-soft: rgba(20, 184, 166, 0.14); }
+.habit-card:nth-child(5n + 2) { --accent: #3B82F6; --accent-soft: rgba(59, 130, 246, 0.14); }
+.habit-card:nth-child(5n + 3) { --accent: #8B5CF6; --accent-soft: rgba(139, 92, 246, 0.14); }
+.habit-card:nth-child(5n + 4) { --accent: #F59E0B; --accent-soft: rgba(245, 158, 11, 0.16); }
+.habit-card:nth-child(5n + 5) { --accent: #F43F5E; --accent-soft: rgba(244, 63, 94, 0.14); }
 
 .habit-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--teal);
+  border-color: var(--accent);
 }
 
-/* Emoji circle badge (card ka <p>) */
-.habit-card p {
+
+
+/* Emoji circle with halo ring */
+.habit-card > p {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  font-size: 28px;
-  background-color: var(--teal-soft);
+  width: 72px;
+  height: 72px;
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: 32px;
+  line-height: 1;
+  background: var(--accent-soft);
   border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--white), 0 0 0 8px var(--accent-soft);
   transition: transform 0.3s ease;
 }
 
-.habit-card:hover p {
-  transform: scale(1.1) rotate(-6deg);
+.habit-card:hover > p {
+  transform: scale(1.08) rotate(-6deg);
 }
 
-/* Habit ka naam */
-.habit-card h2 {
-  margin: var(--space-2) 0 var(--space-1);
+
+
+/* Habit name */
+.habit-card > h2 {
+  width: 100%;
+  margin-bottom: var(--space-3);
   font-size: 18px;
   font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
 }
 
-/* Streak pill */
-.habit-card h3 {
-  display: inline-block;
-  background-color: var(--teal-soft);
-  color: var(--teal-dark);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 4px var(--space-2);
-  border-radius: 999px;
-  margin-bottom: var(--space-3);
-}
-
-/* ===== Button ===== */
+/* ===== Buttons ===== */
 button {
   display: block;
   width: 100%;
   background-color: var(--teal);
   color: var(--white);
   border: none;
-  padding: 12px var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  min-height: 40px;
   border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+    transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 button:hover {
@@ -240,6 +396,67 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Primary buttons (navy text on teal = readable) */
+#addHabitBtn,
+.complete-btn {
+  background: var(--teal);
+  color: var(--navy);
+}
+
+#addHabitBtn:hover,
+.complete-btn:hover {
+  background: var(--teal-dark);
+  color: var(--white);
+}
+
+#addHabitBtn {
+  width: auto;
+  min-width: 160px;
+  padding: var(--space-1) var(--space-4);
+}
+
+/* Complete button sits at the bottom of the card */
+.complete-btn {
+  margin-top: auto;
+}
+
+.complete-btn.completed {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.complete-btn.completed:hover {
+  background: var(--navy-light);
+}
+
+/* Delete button: soft, turns red on hover */
+.delete-btn {
+  margin-top: var(--space-1);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.delete-btn:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+  box-shadow: none;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: var(--space-6) var(--space-3);
+  text-align: center;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
 /* ===== Footer ===== */
 footer {
   background: linear-gradient(135deg, var(--navy), var(--navy-light));
@@ -248,18 +465,6 @@ footer {
   padding: var(--space-3);
   font-size: 14px;
   border-top: 4px solid var(--teal);
-}
-
-/* ===== Animation ===== */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ===== Mobile (480px) ===== */
@@ -273,7 +478,27 @@ footer {
     margin: var(--space-3) auto;
   }
 
+  .quote-card,
+  .add-habit {
+    padding: var(--space-3);
+  }
+
+  #quoteText {
+    font-size: 18px;
+  }
+
+  #addHabitBtn {
+    width: 100%;
+  }
+
   footer {
     font-size: 12px;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
