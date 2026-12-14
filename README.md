@@ -3,9 +3,8 @@
 A clean, responsive habit tracker layout built with **HTML and CSS only**.
 Created as **Week 1** of the **CodGen Frontend Development Internship**.
  
-🔗 **Live Demo:** https://YOUR-USERNAME.github.io/habitly/
+🔗 **Live Demo:** https://kumud137.github.io/Habitly/
  
-![Habitly Screenshot](screenshot.png)
  
 ---
  
@@ -66,7 +65,7 @@ habitly/
  
 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR-USERNAME/habitly.git
+git clone https://github.com/Kumud137/habitly.git
 ```
 2. Open the folder
 ```bash
@@ -81,8 +80,7 @@ cd habitly
 ## 👩‍💻 Author
  
 **Kumudani Boharpi**
-- GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
-- LinkedIn: [Your Name](https://www.linkedin.com/in/YOUR-LINKEDIN/)
+- GitHub: [Kumud137](https://github.com/Kumud137)
  
 ## 🙏 Acknowledgements
  
