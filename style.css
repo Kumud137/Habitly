@@ -198,6 +198,83 @@ main {
   color: var(--navy);
 }
 
+/* ===== Weekly Progress Chart ===== */
+.chart-section {
+  background: var(--white);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-4);
+}
+
+.chart-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.chart-section p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 190px;
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+
+.chart-day {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.bar-area {
+  height: 130px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(to top, var(--border) 1px, transparent 1px);
+}
+
+.bar {
+  width: 65%;
+  max-width: 40px;
+  background: var(--teal);
+  border-radius: 6px 6px 0 0;
+  min-height: 3px;
+  transition: height 0.4s ease;
+}
+
+/* Aaj ka bar highlight */
+.chart-day.today .bar {
+  background: var(--navy);
+}
+
+.chart-day.today span {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.chart-day strong {
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.chart-day span {
+  font-size: 12px;
+  color: var(--text);
+}
+
 /* ===== Add Habit Section ===== */
 .add-habit {
   background: var(--white);
@@ -289,6 +366,40 @@ main {
   color: #b91c1c;
 }
 
+/* ===== Habit Filters ===== */
+.habit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.filter-btn {
+  width: auto;                 /* global button { width: 100% } ko override */
+  padding: var(--space-1) var(--space-3);
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-btn:hover {
+  background: var(--teal-soft);
+  color: var(--navy);
+  border-color: var(--teal);
+  box-shadow: none;
+}
+
+/* Clear active state */
+.filter-btn.active,
+.filter-btn.active:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
 /* ===== Habit Cards Grid ===== */
 .habits {
   display: grid;
@@ -305,7 +416,7 @@ main {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  min-height: 248px;
+  min-height: 264px;
   padding: var(--space-4) var(--space-3) var(--space-3);
   background-color: var(--white);
   border: 1px solid var(--border);
@@ -328,8 +439,6 @@ main {
   border-color: var(--accent);
 }
 
-
-
 /* Emoji circle with halo ring */
 .habit-card > p {
   position: relative;
@@ -351,16 +460,54 @@ main {
   transform: scale(1.08) rotate(-6deg);
 }
 
-
-
 /* Habit name */
 .habit-card > h2 {
   width: 100%;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-1);
   font-size: 18px;
   font-weight: 600;
   color: var(--navy);
   overflow-wrap: anywhere;
+}
+
+/* ===== Streak badge ===== */
+.streak-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin-bottom: var(--space-3);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1f5f9;          /* grey: streak 0 */
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.streak-count.active {
+  background: #FEF3C7;          /* soft amber */
+  color: #B45309;
+  border-color: #FCD34D;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+/* Streak with flame icon */
+.streak-count:not(.active) .flame {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* Active streak par aag halki si hilti hai */
+.streak-count.active .flame {
+  display: inline-block;
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.15) rotate(-6deg); }
 }
 
 /* ===== Buttons ===== */
@@ -479,12 +626,17 @@ footer {
   }
 
   .quote-card,
-  .add-habit {
+  .add-habit,
+  .chart-section {
     padding: var(--space-3);
   }
 
   #quoteText {
     font-size: 18px;
+  }
+
+  .chart {
+    gap: 6px;
   }
 
   #addHabitBtn {
@@ -500,5 +652,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .streak-count .flame {
+    animation: none !important;
   }
 }

@@ -6,7 +6,12 @@
     <title>Habitly - Build Better Habits</title>
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -42,13 +47,22 @@
 
         <div class="stat-card">
           <h3>Best Streak</h3>
-          <h2>12 Days 🔥</h2>
+          <h2 id="bestStreak">0 Days 🔥</h2>
         </div>
 
         <div class="stat-card">
           <h3>This Week</h3>
-          <h2>78%</h2>
+          <h2 id="weeklyPercentage">0%</h2>
         </div>
+      </section>
+
+      <!-- Weekly Progress Chart -->
+      <section class="chart-section">
+        <h2>Weekly Progress 📊</h2>
+        <p>Your habit completion over the last 7 days.</p>
+
+        <!-- Bars JavaScript se banenge -->
+        <div class="chart" id="weeklyChart"></div>
       </section>
 
       <!-- Add Habit -->
@@ -83,7 +97,14 @@
         <p id="message"></p>
       </section>
 
-      <!-- Habit Cards (JavaScript yahan cards banata hai) -->
+      <!-- Habit Filters -->
+      <div class="habit-filters" role="group" aria-label="Filter habits">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="done">Done Today</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+      </div>
+
+      <!-- Habit Cards -->
       <section class="habits" id="habitsContainer"></section>
     </main>
 
